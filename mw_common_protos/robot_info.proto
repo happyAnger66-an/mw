@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package mw.common;
+
+message RobotInfo {
+  string vin = 1;
+  string name = 2;
+  string type = 3;
+}
