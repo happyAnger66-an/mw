@@ -10,6 +10,7 @@ find_package(ament_cmake REQUIRED)
 find_package(Protobuf REQUIRED)
 find_package(glog REQUIRED)
 find_package(mw_base REQUIRED)
+find_package(Boost REQUIRED COMPONENTS filesystem)
 
 set(${PROJECT_NAME}_SRCS
   src/proto_compare.cpp
@@ -21,6 +22,7 @@ target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_17)
 
 target_link_libraries(${PROJECT_NAME}
   glog::glog
+  ${Boost_FILESYSTEM_LIBRARY}
   ${Protobuf_LIBRARIES}
 )
 
@@ -41,12 +43,15 @@ install(
   RUNTIME DESTINATION bin
 )
 
-ament_export_include_directories(include)
-ament_export_libraries(${PROJECT_NAME})
+#ament_export_include_directories(include)
+ament_export_libraries(${PROJECT_NAME} ${Boost_FILESYSTEM_LIBRARY})
 
 # Export modern CMake targets
 ament_export_targets(${PROJECT_NAME})
+ament_export_dependencies(glog)
+ament_export_dependencies(Protobuf)
 ament_export_dependencies(mw_base)
+ament_export_dependencies(Boost)
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)

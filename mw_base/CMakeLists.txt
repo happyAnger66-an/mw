@@ -8,6 +8,7 @@ endif()
 # find dependencies
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
+find_package(glog REQUIRED)
 
 # uncomment the following section in order to fill in
 # further dependencies manually.
@@ -25,6 +26,8 @@ target_include_directories(${PROJECT_NAME} PUBLIC
   "$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>"
   "$<INSTALL_INTERFACE:include>")
 
+target_link_libraries(${PROJECT_NAME} glog::glog)
+
 # specific order: dependents before dependencies
 ament_target_dependencies(${PROJECT_NAME}
   "rclcpp"
@@ -38,12 +41,13 @@ install(
 )
 
 # Export old-style CMake variables
-ament_export_include_directories(include)
-ament_export_libraries(${PROJECT_NAME})
+#ament_export_include_directories(include)
+#ament_export_libraries(${PROJECT_NAME})
 
 # Export modern CMake targets
-ament_export_targets(${PROJECT_NAME})
 ament_export_dependencies(rclcpp)
+ament_export_dependencies(glog)
+ament_export_targets(${PROJECT_NAME})
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)

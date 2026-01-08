@@ -8,9 +8,11 @@ endif()
 # find dependencies
 find_package(ament_cmake REQUIRED)
 find_package(glog REQUIRED)
+find_package(absl REQUIRED)
 find_package(mw_base REQUIRED)
 find_package(mw_common_protos REQUIRED)
 find_package(mw_proto_util REQUIRED)
+find_package(Boost REQUIRED COMPONENTS filesystem)
 
 set(${PROJECT_NAME}_SRCS
   src/robot_info.cc
@@ -24,19 +26,27 @@ target_include_directories(${PROJECT_NAME} PUBLIC
   "$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>"
   "$<INSTALL_INTERFACE:include>")
 
-ament_export_include_directories(include)
-ament_export_libraries(${PROJECT_NAME})
+target_link_libraries(${PROJECT_NAME}
+  glog::glog
+  absl::strings
+)
+#ament_export_include_directories(include)
+#ament_export_libraries(${PROJECT_NAME})
 
 # Export modern CMake targets
-ament_export_targets(${PROJECT_NAME})
-ament_export_dependencies(mw_base)
-
 # specific order: dependents before dependencies
 ament_target_dependencies(${PROJECT_NAME}
   mw_base
   mw_common_protos
-  mw_proto_util
-)
+  mw_proto_util)
+
+ament_export_targets(${PROJECT_NAME})
+ament_export_dependencies(absl)
+ament_export_dependencies(glog)
+ament_export_dependencies(mw_base)
+ament_export_dependencies(mw_common_protos)
+ament_export_dependencies(mw_proto_util)
+
 # uncomment the following section in order to fill in
 # further dependencies manually.
 # find_package(<dependency> REQUIRED)
