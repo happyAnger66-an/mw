@@ -5,6 +5,7 @@
 #include <numeric>
 #include <sstream>
 #include <glog/logging.h>
+#include <boost/numeric/conversion/cast.hpp>
 
 namespace shm_stats {
 
@@ -148,7 +149,7 @@ void ShmHz::AddSample(double cur_time) {
     time_gap = cur_time - shm_time_->time_first_;
   }
 
-  if (queue_->size() > window_size_ || time_gap >= kMaxTimeGap) {
+  if (boost::numeric_cast<int>(queue_->size()) > window_size_ || time_gap >= kMaxTimeGap) {
     if (queue_->size() > kMinWindowSize) {
       queue_->pop_front();
       shm_time_->time_first_ = queue_->front();
@@ -157,6 +158,7 @@ void ShmHz::AddSample(double cur_time) {
 }
 
 HzStatus ShmHz::GetHz(TimeHz& time_hz, GetFlag flag) {
+  (void)flag;
   boost::interprocess::scoped_lock<boost::interprocess::interprocess_mutex>
       lock(*mutex_);
 

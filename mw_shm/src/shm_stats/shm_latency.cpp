@@ -1,5 +1,7 @@
 #include "shm_stats/shm_latency.h"
 
+#include <boost/numeric/conversion/cast.hpp>
+
 #include <cmath>
 #include <algorithm>
 #include <numeric>
@@ -138,12 +140,13 @@ void ShmLat::AddSample(int64_t cur_time) {
     shm_time_->time_last_ = cur_time;
   }
 
-  if (queue_->size() > window_size_ - 1) {
+  if (boost::numeric_cast<int>(queue_->size()) > window_size_ - 1) {
     queue_->pop_front();
   }
 }
 
 LatStatus ShmLat::GetLatInfo(LatInfo &lat_info, GetFlag flag) {
+  (void)flag;
   boost::interprocess::scoped_lock<boost::interprocess::interprocess_mutex>
       lock(*mutex_);
 

@@ -13,7 +13,7 @@ find_package(ament_cmake REQUIRED)
 include(${CMAKE_CURRENT_SOURCE_DIR}/../cmake/proto.cmake)
 
 add_protobuf_target(mw_common_protos
-  OUTPUT_DIR ${CMAKE_CURRENT_BINARY_DIR}/include
+  OUTPUT_DIR ${CMAKE_CURRENT_BINARY_DIR}/include/${PROJECT_NAME}
   PROTO_FILES
 robot_info.proto)
 
@@ -36,13 +36,15 @@ install(
   RUNTIME DESTINATION bin
 )
 
+ament_export_include_directories(include)
+
 ament_export_libraries(${PROJECT_NAME})
 # Export modern CMake targets
-#ament_export_targets(${PROJECT_NAME})
+ament_export_targets(${PROJECT_NAME})
 
 ament_package()
 
 install(
   DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/include/
-  DESTINATION include/${PROJECT_NAME}
+  DESTINATION include
 )

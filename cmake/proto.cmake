@@ -21,13 +21,11 @@ function(add_protobuf_target TARGET_NAME)
         message(FATAL_ERROR "No PROTO_FILES specified for target ${TARGET_NAME} ")
     endif()
    
-    message("ARG_OUTPUT_DIR: ${ARG_OUTPUT_DIR}")
     if(NOT ARG_OUTPUT_DIR)
         set(ARG_OUTPUT_DIR ${CMAKE_CURRENT_BINARY_DIR}/include)
     endif()
         
     if(NOT EXISTS "${ARG_OUTPUT_DIR}")
-        message(STATUS "创建目录: ${ARG_OUTPUT_DIR}")
         file(MAKE_DIRECTORY "${ARG_OUTPUT_DIR}")
     endif()
     
@@ -70,12 +68,11 @@ function(add_protobuf_target TARGET_NAME)
     # 设置包含目录
     target_include_directories(${TARGET_NAME}
         PUBLIC
-            ${ARG_OUTPUT_DIR}
-            ${Protobuf_INCLUDE_DIRS}
-    )
+        "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
+        "$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>"
+        "$<INSTALL_INTERFACE:include>")
     
     # 链接 Protobuf 库
-    message("Protobuf_LIBRARIES: ${Protobuf_LIBRARIES}")
     target_link_libraries(${TARGET_NAME} PUBLIC ${Protobuf_LIBRARIES})
     
     # 设置命名空间

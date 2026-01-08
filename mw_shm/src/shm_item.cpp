@@ -1,5 +1,5 @@
 #include "shm_transport/shm_item.h"
-#include <strstream>
+#include <sstream>
 
 namespace shm_transport {
 

@@ -24,10 +24,6 @@ target_include_directories(${PROJECT_NAME} PUBLIC
   "$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>"
   "$<INSTALL_INTERFACE:include>")
 
-target_link_libraries(${PROJECT_NAME}
-  mw_proto_util::mw_proto_util
-)
-
 ament_export_include_directories(include)
 ament_export_libraries(${PROJECT_NAME})
 

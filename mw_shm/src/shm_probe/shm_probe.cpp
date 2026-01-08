@@ -76,7 +76,7 @@ int ShmSegmentStats::open_for_read() {
   try {
     shm_mgr_ = new boost::interprocess::managed_shared_memory(
         boost::interprocess::open_only, shm_name.c_str());
-  } catch (boost::interprocess::interprocess_exception e) {
+  } catch (boost::interprocess::interprocess_exception &e) {
     LOG(WARNING) << "Open shm seg stats:" << shm_name.c_str()
                  << " only failed !!!";
     return -1;
@@ -115,7 +115,7 @@ int ShmSegmentStats::open_for_write() {
   try {
     shm_mgr_ = new boost::interprocess::managed_shared_memory(
         boost::interprocess::open_or_create, seg_stats_name.c_str(), 65536);
-  } catch (boost::interprocess::interprocess_exception e) {
+  } catch (boost::interprocess::interprocess_exception &e) {
     LOG(WARNING) << "Create seg stats shm " << seg_stats_name.c_str()
                  << " failed !!!";
     return -1;
@@ -228,6 +228,7 @@ int ShmStastics::StatRead(const std::string &topic, int64_t uuid, int bytes) {
 }
 
 int ShmStastics::StatClose(const std::string &topic, int64_t uuid, int flag) {
+  (void)flag;
   auto iter = all_seg_stats_.find(topic);
   std::shared_ptr<ShmSegmentStats> shm_stat;
   if (iter == all_seg_stats_.end()) {

@@ -1,4 +1,4 @@
-#include <strstream>
+#include <sstream>
 #include <glog/logging.h>
 
 #include "shm_transport/shm_segment.h"
@@ -21,7 +21,7 @@ bool ShmSegment::InitItemsForWrite(
   try {
     ring_buffer.items_desc = segment->find_or_construct<ShmItem>(
         "ItemDescriptor")[queue_size_](false, 0, msg_size, alloc_size);
-  } catch (boost::interprocess::bad_alloc e) {
+  } catch (boost::interprocess::bad_alloc &e) {
     LOG(ERROR) << "Item allocate error";
     return false;
   }
@@ -41,7 +41,7 @@ bool ShmSegment::InitItemsForWrite(
     try {
       addr = segment->find_or_construct<uint8_t>(
           item_name.str().c_str())[alloc_size](0);
-    } catch (boost::interprocess::bad_alloc e) {
+    } catch (boost::interprocess::bad_alloc &e) {
       LOG(ERROR) << "Addr item addr: " << i << " allocate error";
       return false;
     }
@@ -53,7 +53,7 @@ bool ShmSegment::InitItemsForWrite(
     }
 
     ring_buffer.addrs.push_back(addr);
-    std::strstream ss;
+    std::stringstream ss;
     ss << "Write init shmItem " << i << " to index: " << i
        << " addr: " << (int64_t)addr;
     LOG(INFO) << ss.str();
@@ -88,7 +88,7 @@ bool ShmSegment::InitItemsForRead(
     uint8_t* addr = nullptr;
     try {
       addr = shm_mgr->find<uint8_t>(item_name.str().c_str()).first;
-    } catch (boost::interprocess::bad_alloc e) {
+    } catch (boost::interprocess::bad_alloc &e) {
       LOG(ERROR) << "Find ShmItem " << i << " error";
       return false;
     }
@@ -99,7 +99,7 @@ bool ShmSegment::InitItemsForRead(
     }
 
     ring_buffer.addrs.push_back(addr);
-    std::strstream ss;
+    std::stringstream ss;
     ss << "Connected ShmItem " << item_name.str() << " to index: " << i
        << " addr: " << (int64_t)addr;
     LOG(INFO) << ss.str();
