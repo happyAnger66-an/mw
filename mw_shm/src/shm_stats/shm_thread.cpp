@@ -1,5 +1,5 @@
-#include "shm_stats/shm_thread.h"
-#include "shm_stats/shm_names.h"
+#include "mw_shm/shm_stats/shm_thread.h"
+#include "mw_shm/shm_stats/shm_names.h"
 
 #include <algorithm>
 #include <numeric>

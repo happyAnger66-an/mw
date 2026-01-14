@@ -4,8 +4,8 @@
 #include <boost/interprocess/sync/scoped_lock.hpp>
 #include <glog/logging.h>
 
-#include "shm_probe/shm_probe.h"
-
+#include "mw_shm/shm_probe/shm_probe.h"
+#include "mw_shm/time_util.h"
 namespace mw {
 namespace shm_probe {
 
@@ -47,7 +47,7 @@ int ShmSegmentStats::AddWriteBytes(int64_t uuid, int32_t bytes) {
   transport &ts = iter->second;
   ts.write_bytes += bytes;
   ts.write_msgs++;
-  ts.last_write_timestamp = boost::chrono::steady_clock::now();
+  ts.last_write_timestamp = shm_stats::NowNsSteady();
 
   return 0;
 }
@@ -64,7 +64,7 @@ int ShmSegmentStats::AddReadBytes(int64_t uuid, int32_t bytes) {
   transport &ts = iter->second;
   ts.read_bytes += bytes;
   ts.read_msgs++;
-  ts.last_read_timestamp = boost::chrono::steady_clock::now();
+  ts.last_read_timestamp = shm_stats::NowNsSteady();
 
   return 0;
 }

@@ -1,15 +1,15 @@
 #pragma once
 
-#include <string>
-
 #include <boost/chrono.hpp>
 #include <boost/interprocess/managed_shared_memory.hpp>
 #include <boost/interprocess/sync/file_lock.hpp>
+#include <string>
 
+#include "mw_shm/shm_transport/shm_ringbuffer.h"
+#include "mw_shm/shm_transport/shm_segment.h"
+#include "mw_shm/shm_transport/shm_util.h"
+#include "mw_shm/time_util.h"
 #include "shm_probe/shm_probe.h"
-#include "shm_transport/shm_ringbuffer.h"
-#include "shm_transport/shm_segment.h"
-#include "shm_transport/shm_util.h"
 
 namespace shm_transport {
 
@@ -24,9 +24,7 @@ class ShmTransport {
         open_flag_(open_flag),
         msg_size_(msg_size),
         queue_size_(queue_size) {
-    auto ns = boost::chrono::duration_cast<boost::chrono::nanoseconds>(
-        boost::chrono::steady_clock::now().time_since_epoch());
-    uuid_ = ns.count();
+    uuid_ = shm_stats::NowNsSteady();
   }
 
   TsStatus Open(const std::string &md5sum = "",
@@ -39,8 +37,7 @@ class ShmTransport {
     int32_t read_len = shm_mgr_->shm_segment->ReadData(
         read_func, last_read_index_, ring_buffer_);
     if (read_len > 0) {
-      mw::shm_probe::ShmStastics::Instance()->StatRead(name_, uuid_,
-                                                          read_len);
+      mw::shm_probe::ShmStastics::Instance()->StatRead(name_, uuid_, read_len);
     }
     return read_len;
   }

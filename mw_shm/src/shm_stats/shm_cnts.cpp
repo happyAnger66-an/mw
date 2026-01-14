@@ -1,10 +1,12 @@
-#include "shm_stats/shm_cnts.h"
-#include "shm_stats/shm_names.h"
+#include "mw_shm/shm_stats/shm_cnts.h"
+
+#include <glog/logging.h>
 
 #include <algorithm>
 #include <numeric>
 #include <sstream>
-#include <glog/logging.h>
+
+#include "mw_shm/shm_stats/shm_names.h"
 
 namespace shm_stats {
 
@@ -189,14 +191,6 @@ void ShmCnts::AddRecord(const RecordTime& time) {
   boost::interprocess::scoped_lock<boost::interprocess::interprocess_mutex>
       lock(*mutex_);
 
-  /*  LOG(INFO) << "ShmCnts topic: " << topic_ << "type: " << type_ <<
-     "recv_time "
-              << time.recv_time << " proc_time: " << time.proc_time
-              << " proc_min: " << record_->min_sub_proc_delta
-              << " proc_max: " << record_->max_sub_proc_delta
-              << " sched_time: " << time.sched_time
-              << " sched_min: " << record_->min_sub_sched_delta
-              << " sched_max: " << record_->max_sub_sched_delta;*/
   if (record_->last_time == -1) {
     record_->begin_time = time.recv_time;
   } else {

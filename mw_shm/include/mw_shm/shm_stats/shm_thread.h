@@ -9,7 +9,7 @@
 #include <boost/interprocess/containers/vector.hpp>
 #include <boost/interprocess/managed_shared_memory.hpp>
 
-#include "shm_stats/shm_hz.h"
+#include "mw_shm/shm_stats/shm_hz.h"
 
 namespace shm_stats {
 

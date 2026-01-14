@@ -33,7 +33,7 @@
 #include "ros/subscription_callback_helper.h"
 #include "ros/this_node.h"
 #include "ros/topic_manager.h"
-#include "shm_transport/shm_transport.h"
+#include "mw_shm/shm_transport/shm_transport.h"
 
 namespace shm_sub {
 

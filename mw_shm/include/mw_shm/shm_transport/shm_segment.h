@@ -2,8 +2,8 @@
 
 #include <thread>
 
-#include "shm_transport/shm_item.h"
-#include "shm_transport/shm_ringbuffer.h"
+#include "mw_shm/shm_transport/shm_item.h"
+#include "mw_shm/shm_transport/shm_ringbuffer.h"
 
 namespace shm_transport {
 

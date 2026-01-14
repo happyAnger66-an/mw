@@ -6,7 +6,7 @@
 #include <boost/interprocess/sync/file_lock.hpp>
 
 #include "shm_probe/shm_probe.h"
-#include "shm_transport/shm_transport.h"
+#include "mw_shm/shm_transport/shm_transport.h"
 
 namespace shm_transport {
 

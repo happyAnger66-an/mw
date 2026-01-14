@@ -3,7 +3,7 @@
 
 #include <ros/ros.h>
 #include "proto_util/proto_io.h"
-#include "shm_transport/shm_transport_config.h"
+#include "mw_shm/shm_transport/shm_transport_config.h"
 
 namespace shm_transport {
 

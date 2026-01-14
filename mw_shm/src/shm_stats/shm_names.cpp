@@ -1,6 +1,6 @@
 #include <algorithm>
 
-#include "shm_stats/shm_names.h"
+#include "mw_shm/shm_stats/shm_names.h"
 
 namespace shm_stats {
 

@@ -1,4 +1,4 @@
-#include "shm_transport/shm_publisher_impl.h"
+#include "mw_shm/shm_transport/shm_publisher_impl.h"
 
 #include "ros/ros.h"
 #include "ros/service.h"

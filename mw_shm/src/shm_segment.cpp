@@ -1,7 +1,7 @@
 #include <sstream>
 #include <glog/logging.h>
 
-#include "shm_transport/shm_segment.h"
+#include "mw_shm/shm_transport/shm_segment.h"
 
 namespace shm_transport {
 /**************************************************************************************

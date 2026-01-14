@@ -3,9 +3,9 @@
 
 #include <glog/logging.h>
 
-#include <mw_base/now.h>
-#include "shm_stats/shm_cnts_mgr.h"
-#include "shm_stats/shm_names.h"
+#include "mw_shm/time_util.h"
+#include "mw_shm/shm_stats/shm_cnts_mgr.h"
+#include "mw_shm/shm_stats/shm_names.h"
 
 namespace shm_stats {
 
@@ -127,7 +127,7 @@ int ShmCntsMgr::GetPubRecord(const std::string &shm_name,
   if (pub_shm_cnt) {
     record = pub_shm_cnt->GetRecord();
     if (record.update_time <= 0 ||
-        (mw_base::NowNs() - record.update_time) / 1e9 > 10) {
+        (shm_stats::NowNsSteady() - record.update_time) / 1e9 > 10) {
       pub_cnts_.erase(shm_name);
       return -1;
     }
@@ -157,7 +157,7 @@ int ShmCntsMgr::GetSubRecord(const std::string &shm_name,
   if (sub_shm_cnt) {
     record = sub_shm_cnt->GetRecord();
     if (record.update_time <= 0 ||
-        (mw_base::NowNs() - record.update_time) / 1e9 > 10) {
+        (shm_stats::NowNsSteady() - record.update_time) / 1e9 > 10) {
       sub_cnts_.erase(shm_name);
       return -1;
     }

@@ -12,7 +12,7 @@
 #include <boost/interprocess/sync/scoped_lock.hpp>
 
 #include "shm_hz.h"
-#include "shm_transport/shm_util.h"
+#include "mw_shm/shm_transport/shm_util.h"
 
 namespace shm_stats {
 

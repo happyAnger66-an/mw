@@ -7,9 +7,10 @@ endif()
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
-find_package(mw_base REQUIRED)
 find_package(Boost REQUIRED COMPONENTS filesystem)
+find_package(glog REQUIRED)
 
+add_compile_options(-g -O0)
 # uncomment the following section in order to fill in
 # further dependencies manually.
 # find_package(<dependency> REQUIRED)
@@ -24,6 +25,7 @@ set(${PROJECT_NAME}_SRCS
   src/shm_item.cpp
   src/shm_segment.cpp
   src/shm_util.cpp
+  src/time_util.cpp
 )
 
 add_library(${PROJECT_NAME} SHARED ${${PROJECT_NAME}_SRCS})
@@ -31,17 +33,15 @@ target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_17)
 
 target_link_libraries(${PROJECT_NAME} PUBLIC
   Boost::filesystem
+  glog::glog
 )
 
 target_include_directories(${PROJECT_NAME} PUBLIC
-  "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/${PROJECT_NAME}>"
-  "$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include/${PROJECT_NAME}>"
-  "$<INSTALL_INTERFACE:include/${PROJECT_NAME}>")
+  "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
+  "$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>"
+  "$<INSTALL_INTERFACE:include>")
 
 # specific order: dependents before dependencies
-ament_target_dependencies(${PROJECT_NAME} PUBLIC
-  "mw_base"
-)
 
 install(
   TARGETS ${PROJECT_NAME} EXPORT ${PROJECT_NAME}
@@ -53,10 +53,12 @@ install(
 # Export old-style CMake variables
 ament_export_include_directories(include)
 ament_export_libraries(${PROJECT_NAME})
+ament_export_libraries(Boost::filesystem)
+ament_export_libraries(glog::glog)
 
 # Export modern CMake targets
 ament_export_targets(${PROJECT_NAME})
-ament_export_dependencies(mw_base)
+#ament_export_dependencies(Boost::filesystem)
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)

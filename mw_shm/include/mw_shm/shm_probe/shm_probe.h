@@ -11,7 +11,6 @@
 #include <vector>
 #include <map>
 
-#include <boost/chrono.hpp>
 #include <boost/interprocess/allocators/allocator.hpp>
 #include <boost/interprocess/containers/deque.hpp>
 #include <boost/interprocess/containers/map.hpp>
@@ -50,8 +49,8 @@ class ShmSegmentStats {
     int64_t write_bytes;
     int64_t read_bytes;
     TransportStatus status;
-    boost::chrono::steady_clock::time_point last_write_timestamp;
-    boost::chrono::steady_clock::time_point last_read_timestamp;
+    int64_t last_write_timestamp;
+    int64_t last_read_timestamp;
   };
 
   typedef boost::interprocess::allocator<

@@ -11,8 +11,8 @@
 #include <glog/logging.h>
 #include "absl/strings/str_cat.h"
 #include "mw_comm/proc_stat.h"
-#include "shm_stats/shm_thread_mgr.h"
-#include "shm_transport/shm_util.h"
+#include "mw_shm/shm_stats/shm_thread_mgr.h"
+#include "mw_shm/shm_transport/shm_util.h"
 
 namespace shm_stats {
 

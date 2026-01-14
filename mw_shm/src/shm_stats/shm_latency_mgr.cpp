@@ -1,6 +1,6 @@
 #include <glog/logging.h>
 
-#include "shm_stats/shm_latency_mgr.h"
+#include "mw_shm/shm_stats/shm_latency_mgr.h"
 
 namespace shm_stats {
 

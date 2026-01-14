@@ -1,4 +1,4 @@
-#include "shm_stats/shm_latency.h"
+#include "mw_shm/shm_stats/shm_latency.h"
 
 #include <boost/numeric/conversion/cast.hpp>
 

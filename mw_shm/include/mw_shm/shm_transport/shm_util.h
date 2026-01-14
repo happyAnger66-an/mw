@@ -7,10 +7,8 @@
 #include <string>
 #include <unordered_map>
 
-#include <mw_base/macros.h>
-
-#include "shm_transport/shm_ringbuffer.h"
-#include "shm_transport/shm_segment.h"
+#include "mw_shm/shm_transport/shm_ringbuffer.h"
+#include "mw_shm/shm_transport/shm_segment.h"
 
 namespace shm_transport {
 
@@ -31,6 +29,24 @@ typedef boost::interprocess::basic_string<char, std::char_traits<char>,
  * 4) remove segment
  */
 namespace shm_util {
+
+#define DISALLOW_COPY_AND_ASSIGN(TypeName) \
+  TypeName(const TypeName&) = delete;      \
+  TypeName& operator=(const TypeName&) = delete
+
+#define DISALLOW_IMPLICIT_CONSTRUCTORS(classname) \
+ private:                                         \
+  classname();                                    \
+  DISALLOW_COPY_AND_ASSIGN(classname);
+
+#define DECLARE_SINGLETON(classname)        \
+ public:                                    \
+  static classname* instance() {            \
+    static classname instance;              \
+    return &instance;                       \
+  }                                         \
+  DISALLOW_IMPLICIT_CONSTRUCTORS(classname) \
+ private:
 
 using shm_transport::ShmSegment;
 
