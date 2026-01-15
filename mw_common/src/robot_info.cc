@@ -15,7 +15,7 @@ DEFINE_string(robot_name, "", "robot's name");
 
 namespace mw_common {
 
-const char kRobotNameFile[] = "/opt/mw/robot_info/name";
+const char kRobotNameFile[] = "/opt/anyverse/robot_info/name";
 
 static bool is_like_vehname(const std::string& robot_name) {
   return absl::StartsWith(robot_name, "10") && robot_name.length() >= 5;
