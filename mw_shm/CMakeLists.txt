@@ -9,8 +9,7 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(Boost REQUIRED COMPONENTS filesystem)
 find_package(glog REQUIRED)
-
-add_compile_options(-g -O0)
+#add_compile_options(-g -O0)
 # uncomment the following section in order to fill in
 # further dependencies manually.
 # find_package(<dependency> REQUIRED)
@@ -58,6 +57,7 @@ ament_export_libraries(glog::glog)
 
 # Export modern CMake targets
 ament_export_targets(${PROJECT_NAME})
+ament_export_dependencies(glog)
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)

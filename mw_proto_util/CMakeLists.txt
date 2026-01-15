@@ -51,7 +51,6 @@ ament_export_targets(${PROJECT_NAME})
 ament_export_dependencies(glog)
 ament_export_dependencies(Protobuf)
 ament_export_dependencies(mw_base)
-ament_export_dependencies(Boost)
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)

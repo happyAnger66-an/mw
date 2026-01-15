@@ -8,7 +8,6 @@ endif()
 # find dependencies
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
-find_package(Boost REQUIRED COMPONENTS filesystem)
 find_package(glog REQUIRED)
 
 # uncomment the following section in order to fill in
