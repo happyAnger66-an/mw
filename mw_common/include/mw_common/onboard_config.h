@@ -20,7 +20,7 @@ const ConfigType CreateConfig(std::string config_type) {
   const auto& base_dir = mw_base::GetBaseDirPath(mw_base::BaseDir::kConfigDir);
   std::string robot_name =
       mw_common::RobotInfoProvider::GetRobotInfo().name();
-  auto config_file = absl::StrFormat("%s/config/robot/%s/%s.pb.conf",
+  auto config_file = absl::StrFormat("%s/robot/%s/%s.pb.conf",
                                      base_dir, robot_name, config_type);
   boost::system::error_code error;
   if (boost::filesystem::is_regular_file(config_file, error) &&
@@ -28,7 +28,7 @@ const ConfigType CreateConfig(std::string config_type) {
     LOG(INFO) << config_type << "using " << config_file;
   } else {
     auto default_filepath =
-        absl::StrFormat("%s/config/default/%s.pb.conf", base_dir, config_type);
+        absl::StrFormat("%s/default/%s.pb.conf", base_dir, config_type);
     LOG(INFO) << config_type << "using " << default_filepath;
     CHECK(mw_proto_util::ReadTextProtoFile(default_filepath, &config));
   }
