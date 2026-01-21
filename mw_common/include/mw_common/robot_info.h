@@ -10,8 +10,6 @@
 
 namespace mw_common {
 
-using RobotInfo = mw::common::RobotInfo;
-
 bool CheckVehName(const std::string& robot_name);
 std::string PraserVehNameFromBags(std::string bags);
 std::string PraserVehNameFromTrip(std::string trip);

@@ -28,7 +28,7 @@ const ConfigType CreateConfig(std::string config_type) {
     LOG(INFO) << config_type << "using " << config_file;
   } else {
     auto default_filepath =
-        absl::StrFormat("%s/default/%s.pb.conf", base_dir, config_type);
+        absl::StrFormat("%s/robot/default/%s.pb.conf", base_dir, config_type);
     LOG(INFO) << config_type << "using " << default_filepath;
     CHECK(mw_proto_util::ReadTextProtoFile(default_filepath, &config));
   }
